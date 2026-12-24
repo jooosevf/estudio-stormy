@@ -26,6 +26,7 @@ dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
 #stage{position:relative;overflow:hidden;background:#a9c4d6;height:min(72vh,640px);min-height:420px}
 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 #msg{position:absolute;inset:0;display:grid;place-items:center;color:#17191b;padding:24px;text-align:center}
+#leg{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:12px;z-index:3;background:#17191be0;color:#fff;border-color:#ffffff66}#labels[hidden]{display:none}
 .lb{position:absolute;left:0;top:0;pointer-events:none;background:#17191be0;color:#fff;font-size:13px;line-height:1.25;padding:4px 8px;border-radius:4px;white-space:nowrap}.lb.st{background:#b23c1e}
 #views{display:flex;gap:6px;overflow-x:auto;padding:12px max(5vw,16px) 0;max-width:1240px;margin:auto}
 #views button{flex:none}#views button[aria-pressed=true],#seasons button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -47,7 +48,7 @@ ul{margin:14px 0 0;padding-left:20px;max-width:68ch}li+li{margin-top:6px}
 <p>Carros e escada da laje ficam à direita, com entrada direto pela rua. Em todas as opções cabem três carros, a sala de ensaio tem 5 × 5 m e o campo fica do tamanho de hoje.</p></header>
 <div id="ops"></div>
 <div id="sum"><p id="desc"></p><dl id="nums"></dl></div>
-<div id="stage"><canvas id="c" aria-label="Maquete 3D do terreno. Arraste para girar, use a roda ou dois dedos para aproximar."></canvas><div id="labels"></div><div id="msg">Montando a maquete…</div></div>
+<div id="stage"><canvas id="c" aria-label="Maquete 3D do terreno. Arraste para girar, use a roda ou dois dedos para aproximar."></canvas><div id="labels"></div><button id="leg" type="button">Ocultar legendas</button><div id="msg">Montando a maquete…</div></div>
 <div id="views"></div>
 <div id="sun"><span id="sunh"></span><input type="range" id="hour" min="6" max="20" step="0.1" aria-labelledby="sunh"><div id="seasons"></div></div>
 <p id="leve" class="s" hidden style="max-width:1240px;margin:auto;padding:0 max(5vw,16px) 24px">Versão leve: este navegador está sem a placa de vídeo. Para ver a versão completa, ligue a aceleração gráfica nas configurações dele e reabra a página.</p>
@@ -123,4 +124,4 @@ show('ideia');
 </script>
 <script src="lib/three.min.js"></script>
 <script src="lib/OrbitControls.js"></script>
-<script src="lib/maquete.js?v=8"></script></body></html>
+<script src="lib/maquete.js?v=10"></script></body></html>
