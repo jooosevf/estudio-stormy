@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Variações do Estúdio Stormy</title>
-<meta name="claude:search" content="Seis variações de planta baixa para o Estúdio Stormy, um pequeno estúdio musical com sala de ensaio de 5 por 5 metros, técnica, banheiro, varanda, três vagas e quintal com bancos, flores, árvores e fogueira. Abre com miniaturas para comparar e segue com cada planta grande e cotada. Desenhos coloridos vistos de cima.">
+<meta name="claude:search" content="Nove variações de planta baixa para o Estúdio Stormy, um pequeno estúdio musical com sala de ensaio de 6 por 6 ou 5 por 5 metros, técnica, banheiro, varanda, três vagas e quintal com bancos, flores, árvores e fogueira. Abre com miniaturas para comparar e segue com cada planta grande e cotada. Desenhos coloridos vistos de cima.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@ header,main,footer{max-width:1240px;margin:auto;padding:0 max(4vw,16px)}
 header{padding-top:clamp(24px,3.5vw,44px)}
 h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;margin:0 0 10px;text-wrap:balance}
 h2{font-size:28px;line-height:1.12;margin:0 0 8px}p{margin:0;max-width:62ch}
-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:26px 0 34px}
+h2.g{margin:26px 0 0;font-size:22px}p a{color:var(--acc)}nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:14px 0 34px}
 nav a{color:inherit;text-decoration:none;display:block}nav b{display:block;margin-top:6px;line-height:1.25}nav span{color:var(--soft);font-size:14px}nav a:hover b{color:var(--acc)}
 a:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 article{border-top:3px solid var(--ink);padding:26px 0 34px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:10px 34px;align-items:start}
@@ -33,9 +33,9 @@ text{font-family:Archivo,Arial,sans-serif;fill:var(--ink);text-anchor:middle;fon
 .neon{fill:none;stroke:#ff2d95;stroke-width:calc(var(--k)*5px);stroke-linecap:round;filter:drop-shadow(0 0 .12px #ff2d95)}.ne{fill:light-dark(#c4126a,#ff7dbd);font-weight:600}
 .mini text,.mini .d{display:none}
 </style></head><body>
-<header><p style="margin-bottom:18px"><a href="index.html" style="color:var(--acc)">Estúdio Stormy</a> · <a href="3d.html">Maquete 3D</a></p><h1>Seis jeitos de montar o Estúdio Stormy</h1>
-<p>Todas ficam encostadas no muro à esquerda, com sala de ensaio de 5 × 5 m, escada para a laje e três vagas à direita. O que muda é a divisão por dentro e o quintal. A linha rosa marca o neon na fachada.</p>
-<nav id="nav" aria-label="Variações"></nav></header>
+<header><p style="margin-bottom:18px"><a href="index.html" style="color:var(--acc)">Estúdio Stormy</a> · <a href="3d.html">Maquete 3D</a></p><h1>Nove jeitos de montar o Estúdio Stormy</h1>
+<p>As três primeiras têm sala de ensaio de 6 × 6 m, e as outras seis, de 5 × 5 m. Todas ficam encostadas no muro à esquerda, com escada para a laje e três vagas. O que muda é a divisão por dentro e o quintal. A linha rosa marca o neon na fachada.</p>
+<h2 class="g">Sala de 6 × 6 m</h2><nav id="nav6" aria-label="Variações com sala de 6 por 6 metros"></nav><h2 class="g">Sala de 5 × 5 m</h2><nav id="nav" aria-label="Variações com sala de 5 por 5 metros"></nav></header>
 <main id="main"></main>
 <footer><p>Para o quintal, prefira árvores de porte pequeno perto da construção, como jabuticabeira, pitangueira e manacá-da-serra-anão. Azaleia, helicônia e bromélia dão cor sem pedir muito cuidado.</p>
 <p>Área de estudo de 17,5 × 14,6 m, medida por satélite com margem de uns 10%. A construção para a 5 m da frente do terreno, que é o recuo mínimo de Joinville. Estudo inicial, sem valor de projeto: recuo, vagas no recuo, estrutura e ventilação precisam de um arquiteto.</p></footer>
@@ -96,20 +96,39 @@ const V=[
  f:[['drum',7.6,1.3],['amp',9.75,2.3],['amp',9.75,3.3],['amp',9.75,.7],['keys',8,4.85],['mic',6.1,2.9],['mic',7.6,3.8],['mic',8.8,3.9],['desk',4.1,.75,1.6,1],['chair',3.75,1.5],['sofa',.35,1.15,.5,2.4,'l'],['mic',1.1,3.75],['wc',.6,5.9],['sink',1.35,5.65],['pia',5.1,7.8,5.55,6.1],['table',6.8,6.85,1.2],['sofa',9.3,10.1,5.7,7.4,'r'],['low',8.4,8.95,6.1,6.95],['grill',9.2,7.95],['pia',7.7,9.1,7.85,8.4],['bench',4.4,8.75,2.4]],
  tx:[['Ensaio|5,00 × 5,00',7.65,2.55,'b'],['Técnica|4,65 × 2,85',2.55,.72,'b'],['Cabine|2 × 2',1.2,4.6],['Hall',3.65,4.3],['WC',.65,7],['Sala e copa',3.6,7,'b'],['Varanda|10,40 × 1,80',1.95,8.6,'b'],['Café',14.4,1.6,'gt']],
  g:[['path',4.4,5.8,9.6,14.6],['bed',.3,4.1,13.2,14.4],['bed',6.1,9.4,13.2,14.4],['seat',1.2,3.2,11,11.4],['seat',6.6,8.6,11,11.4],['tree',.95,12.2,.8],['tree',8.7,12.4,.8],['path',12.6,16.2,2,5.4],['round',13.6,3.7],['round',15.3,3.7],['tree',13.5,7.5,1.05],['tree',16,7.4,1.1],['bed',13.6,15.4,.4,1],['stones',[11.9,8.6],[11.95,7.7],[12,6.8],[12.5,6]],['hedge',16.9,17.4,.3,6.2]]}];
+V.push(
+{id:'palco',m:6,n:'Palco para o quintal',s:'61 m² fechados',t:'A sala de 6 × 6 m tem uma porta acústica dupla de 3,60 m para a varanda. Fechada, vocês ensaiam. Aberta, a sala vira palco e o quintal vira plateia. Essa porta é a peça mais cara do projeto e, mesmo fechada, vaza mais som que uma parede.',gd:'Gramado livre em frente ao palco, com dois bancos compridos, balcão de churrasco virado para a plateia e fogueira ao lado.',W:9.4,T:9.6,a:[61,29],sx:3.15,cover:[[0,9.4,6.5,9.6]],stair:[9.4,7.6],
+ w:[[0,9.4,0,.25],[0,.25,.25,6.5],[9.15,9.4,.25,6.5],[2.9,3.15,.25,6.25],[.25,9.15,6.25,6.5],[.25,2.9,3.2,3.35],[1.55,1.65,3.35,6.25]],
+ o:[[2.9,3.15,.8,2.3,'v'],[2.9,3.15,4.2,5.1],[1.85,2.65,3.2,3.35],[1.8,2.7,6.25,6.5],[.7,1.5,6.25,6.5],[4.6,8.2,6.25,6.5,'v']],d:[[3.15,4.2,.9,0,90],[2.65,3.35,.8,90,180],[1.8,6.5,.9,90,0],[.7,6.5,.8,90,0]],
+ f:[['drum',6.15,1.25],['amp',8.75,1.2],['amp',8.75,2.2],['amp',3.55,.7],['keys',8.1,4.3],['mic',4.7,3.7],['mic',6.2,4.1],['mic',7.5,3.2],['desk',2.1,.75,1.6,1],['chair',1.75,1.5],['sofa',.35,1.05,.4,2.2,'l'],['wc',.52,5.78],['sink',.35,3.5],['pia',5.6,8.2,8.85,9.45],['grill',8.3,8.6],['bench',.7,8.6,2.3]],
+ tx:[['Ensaio e palco|6,00 × 6,00',6.15,2.45,'b'],['Técnica|2,65 × 2,95',1.3,2.75,'b'],['Hall',2.3,4.6],['WC',1.05,4.6],['Porta acústica dupla',6.4,6.05,'at'],['Varanda|9,40 × 3,10',5.6,7.35,'b'],['Plateia',6.2,11.5,'gt'],['Fogueira',14.2,6.4,'gt']],nl:1.7,
+ g:[['path',.9,2.6,9.6,14.6],['seat',3.6,8.6,10.5,10.9],['seat',3.6,8.6,12.1,12.5],['bed',3,9.2,13.6,14.4],['tree',9,11.5,.6],['fire',14.2,3.5],['tree',11.8,1.3,1],['tree',16.2,7.6,1.15],['stones',[11.2,8.7],[11.7,7.7],[12.2,6.7],[12.8,5.9]],['hedge',16.9,17.4,.3,5.9]]},
+{id:'ala',m:6,n:'Com sala de estar separada',s:'87 m² fechados',t:'O ensaio fica junto do muro e a sala de estar vai para trás das vagas, com copa e porta de vidro para o jardim. Quem espera ou visita não atrapalha quem toca. É a mais confortável das três e também a mais cara.',gd:'Jardim entre a sala de estar e os carros, com banco em volta da árvore. Fogueira na frente.',W:14.9,T:8.4,a:[87,27],sx:3.15,cover:[[0,9.4,6.5,8.4],[9.4,14.9,4.75,6.5]],stair:[14.9,7.6],
+ w:[[0,9.4,0,.25],[0,.25,.25,6.5],[9.15,9.4,.25,6.5],[2.9,3.15,.25,6.25],[.25,9.15,6.25,6.5],[.25,2.9,3.2,3.35],[1.55,1.65,3.35,6.25],[9.4,14.9,0,.25],[14.65,14.9,.25,4.75],[9.4,14.65,4.5,4.75]],
+ o:[[2.9,3.15,.8,2.3,'v'],[2.9,3.15,4.2,5.1],[1.85,2.65,3.2,3.35],[1.8,2.7,6.25,6.5],[.7,1.5,6.25,6.5],[10.3,13.7,4.5,4.75,'v']],d:[[3.15,4.2,.9,0,90],[2.65,3.35,.8,90,180],[1.8,6.5,.9,90,0],[.7,6.5,.8,90,0]],
+ f:[['drum',6.15,1.25],['amp',8.75,1.2],['amp',8.75,2.2],['amp',8.75,3.2],['keys',6.2,5.75],['mic',4.5,3.4],['mic',6.1,4.5],['mic',7.6,4.1],['desk',2.1,.75,1.6,1],['chair',1.75,1.5],['sofa',.35,1.05,.4,2.2,'l'],['wc',.52,5.78],['sink',.35,3.5],['pia',9.6,12.3,.3,.9],['table',10.9,2.4,1.3],['sofa',13.8,14.6,.9,3.2,'r'],['low',12.7,13.3,1.4,2.6],['grill',8.3,6.6],['pia',6.5,8.2,6.55,7.1],['bench',3.6,7.55,2.5]],
+ tx:[['Ensaio|6,00 × 6,00',6.15,2.7,'b'],['Técnica|2,65 × 2,95',1.3,2.75,'b'],['Hall',2.3,4.6],['WC',1.05,4.6],['Estar e copa|5,25 × 4,25',11.9,3.75,'b'],['Varanda',7.5,7.85,'b'],['Varanda',12.1,5.7,'b'],['Fogueira',6.9,14.3,'gt']],nl:.85,
+ g:[['path',1.5,2.9,8.4,14.6],['path',9.4,15.9,6.5,7.1],['ring',12.3,8.2,.85],['tree',12.3,8.2,1.15],['fire',6.9,11.7,1.4],['bed',3.2,4.6,13.3,14.4],['bed',8.4,9.4,13,14.4],['tree',.75,11.6,.7],['seat',9.6,10.9,7.7,8.1],['bed',13.9,15.5,8.2,9.2],['hedge',16.9,17.4,.3,9]]},
+{id:'enxuta',m:6,n:'Enxuta, ao longo do muro',s:'62 m² fechados',t:'A construção tem só 6,50 m de frente. A sala fica no fundo, longe da rua, e a técnica, na frente, com janela para os dois lados. O hall com duas portas segura o som. Não tem sala de estar: o convívio é na varanda lateral.',gd:'Quintal com fogueira, pergolado e varanda lateral de frente para o jardim.',W:10.9,T:9.6,a:[62,27],sx:.25,cover:[[7.7,10.9,2.4,9.6],[6.5,7.7,6.5,9.6]],stair:[6.5,6.5],
+ w:[[0,6.5,0,.25],[0,.25,.25,9.6],[6.25,6.5,.25,9.6],[.25,6.25,6.25,6.5],[.25,6.25,9.35,9.6],[3.55,3.7,6.5,9.35],[3.7,6.25,7.95,8.05]],
+ o:[[.9,2.7,6.25,6.5,'v'],[4.2,5.1,6.25,6.5],[6.25,6.5,6.8,7.7],[3.55,3.7,6.9,7.7],[5.2,6,7.95,8.05],[1,2.6,9.35,9.6,'v']],d:[[5.1,6.25,.9,-90,-180],[6.5,6.8,.9,0,90],[3.55,6.9,.8,180,90],[6,8.05,.8,90,180]],
+ f:[['drum',3.25,1.25],['amp',.65,1.2],['amp',.65,2.2],['amp',5.85,1.2],['keys',1.5,5.8],['mic',1.6,3.8],['mic',3.2,4.2],['mic',4.9,3.6],['deskh',.7,6.6,1.8],['chair',1.6,7.55],['sofa',.5,2.6,8.55,9.25,'b'],['wc',4.1,8.88],['sink',4.75,8.95],['grill',9.8,2.5],['pia',7.9,9.7,2.5,3.05],['benchv',9.4,4.2,2.8],['sofa',8.4,10.6,8.7,9.4,'b']],
+ tx:[['Ensaio|6,00 × 6,00',3.25,2.6,'b'],['Técnica|3,30 × 2,85',1.75,8.1,'b'],['Hall',4.55,7.4],['WC',4.55,8.45],['Varanda',9.2,8.1,'b'],['Fogueira',14.2,6.9,'gt']],nl:1.75,
+ g:[['perg',.5,4.7,10.4,13],['bench',1.4,11.7,2.4],['path',6.6,7.8,9.6,14.6],['bed',.3,6.2,13.6,14.4],['bed',8.1,9.4,12.9,14.4],['tree',5.6,11.4,.75],['tree',8.9,11.4,.8],['fire',14.2,4],['tree',12.4,.9,.8],['tree',16.1,8,1.1],['tree',12.5,8.2,1],['stones',[11.4,5.4],[11.4,4.6]],['hedge',16.9,17.4,.3,6.6]]});
 const PW=17.5,PD=14.6,VB=[-1.1,-1.75,19.4,17.6];
 const draw=o=>{const y=[9.6,14.6];let h=Q('',0,PW,0,PD,'fill="var(--grass)"')+fill('stone',9.9,17.4,9.55,PD+.7)+fill('stone',-1.1,18.3,PD+.35,PD+1.25);
  h+=o.g.map(([k,...a])=>F[k](...a)).join('')+[0,1,2].map(i=>{const x=9.9+i*2.5;return Q('l',x,x+2.5,9.6,14.6)+Q('',x+.35,x+2.15,9.95,14.2,'rx=".5" fill="var(--car)" stroke="var(--fur)" stroke-width=".05"')+Q('n',x+.5,x+2,10.9,11.5,'rx=".15"')+Q('n',x+.5,x+2,13,13.5,'rx=".15"')}).join('');
  let b=o.cover.map(c=>Q('',...c,'fill="var(--deck)"')).join('');
  // piso interno: retângulos fechados
- b+=({ele:[[0,8.15,0,5.5],[8.15,14.5,0,4]],varandao:[[0,8.15,0,5.5]],corredor:[[0,5.5,0,9.6]]}[o.id]||[[0,o.W,0,7.8]]).map(c=>fill('room',...c)).join('')+fill('tint',o.sx,o.sx+5,.25,5.25);
+ b+=({ele:[[0,8.15,0,5.5],[8.15,14.5,0,4]],varandao:[[0,8.15,0,5.5]],corredor:[[0,5.5,0,9.6]],palco:[[0,9.4,0,6.5]],ala:[[0,9.4,0,6.5],[9.4,14.9,0,4.75]],enxuta:[[0,6.5,0,9.6]]}[o.id]||[[0,o.W,0,7.8]]).map(c=>fill('room',...c)).join('')+fill('tint',o.sx,o.sx+(o.m||5),.25,.25+(o.m||5));
  b+=o.w.map(w=>Q('w',...w)).join('')+o.o.map(r=>r[4]?Q('g',...r.slice(0,4))+(r[1]-r[0]>r[3]-r[2]?L('l',r[0],(r[2]+r[3])/2,r[1],(r[2]+r[3])/2):L('l',(r[0]+r[1])/2,r[2],(r[0]+r[1])/2,r[3])):fill('room',...r.slice(0,4))).join('')+o.d.map(door).join('')+o.f.map(([k,...a])=>F[k](...a)).join('')+o.cover.map(c=>Q('l da',...c)).join('');
  h+=o.flip?`<g transform="translate(0 9.6) scale(1 -1)">${b}</g>`:b;h+=stair(...o.stair)+`<path d="M0 0V${PD}" stroke="var(--ink)" stroke-width=".16"/>`+Q('l da',0,PW,0,PD);
  h+=o.tx.map(t=>T(t[1],t[2],t[0],t[3]||'')).join('')+T(o.stair[0]+1.42,o.stair[1]-2.6,'laje','at',-90)+T(15.4,PD+.98,'Rua','dt')+T(13.65,12.45,'3 vagas','b')+T(-.28,12.2,'muro do prédio','dt',-90);
- {const n={ele:[1,7.1,7.6,4.2],campo:[2.2,7.2,9.6],corredor:[5.7,9.5,9.6,6.2]}[o.id]||[1,o.W-1,9.6,(o.g[0][1]+o.g[0][2])/2];h+=`<path class="neon" d="M${n[0]} ${n[2]}H${n[1]}"/>`+(n[3]?T(n[3],n[2]+.5,'neon','ne'):'')}
- return h+dim(0,-.35,o.W,-.35,n1(o.W)+' m')+dim(-.35,0,-.35,o.T,n1(o.T)+' m')};
+ {const n={ele:[1,7.1,7.6,4.2],campo:[2.2,7.2,9.6],corredor:[5.7,9.5,9.6,6.2],palco:[1,8.4,9.6,1.75],ala:[1,8.4,8.4,4.3],enxuta:[1,5.6,9.6,3.3]}[o.id]||[1,o.W-1,9.6,(o.g[0][1]+o.g[0][2])/2];h+=`<path class="neon" d="M${n[0]} ${n[2]}H${n[1]}"/>`+(n[3]?T(n[3],n[2]+.5,'neon','ne'):'')}
+ return h+dim(0,-.35,o.id=='enxuta'?6.5:o.W,-.35,n1(o.id=='enxuta'?6.5:o.W)+' m')+dim(-.35,0,-.35,o.T,n1(o.T)+' m')};
 const fit=(s,html)=>{s.setAttribute('viewBox',VB.join(' '));s.innerHTML=html;const f=()=>{const k=VB[2]/(s.clientWidth||760);s.style.setProperty('--k',k);s.querySelectorAll('[data-dy]').forEach(t=>t.setAttribute('dy',t.dataset.dy*k))};const ro=new ResizeObserver(f);ro.observe(s);f()};
-document.getElementById('nav').innerHTML=V.map(o=>`<a href="#${o.id}"><svg class="mini" aria-hidden="true"></svg><b>${o.n}</b><span>${o.s}</span></a>`).join('');
-document.getElementById('main').innerHTML=V.map(o=>`<article id="${o.id}"><div class="scroll"><svg class="big" role="img" aria-label="Planta: ${o.n}"></svg></div><div><h2>${o.n}</h2><p>${o.t}</p><dl><dt>Área fechada</dt><dd>${o.a[0]} m²</dd><dt>Varanda coberta</dt><dd>${o.a[1]} m²</dd><dt>Quintal e jardim</dt><dd>${Math.round(255.5-o.a[0]-o.a[1]-37.5-6.7)} m²</dd></dl><p class="gd">${o.gd}</p></div></article>`).join('');
+V.sort((a,b)=>(b.m||5)-(a.m||5));for(const [id,k] of [['nav6',6],['nav',5]])document.getElementById(id).innerHTML=V.filter(o=>(o.m||5)==k).map(o=>`<a href="#${o.id}"><svg class="mini" aria-hidden="true"></svg><b>${o.n}</b><span>${o.s}</span></a>`).join('');
+document.getElementById('main').innerHTML=V.map(o=>`<article id="${o.id}"><div class="scroll"><svg class="big" role="img" aria-label="Planta: ${o.n}"></svg></div><div><h2>${o.n}</h2><p>${o.t}</p><dl><dt>Sala de ensaio</dt><dd>${o.m||5} × ${o.m||5} m</dd><dt>Área fechada</dt><dd>${o.a[0]} m²</dd><dt>Varanda coberta</dt><dd>${o.a[1]} m²</dd><dt>Quintal e jardim</dt><dd>${Math.round(255.5-o.a[0]-o.a[1]-37.5-6.7)} m²</dd></dl><p class="gd">${o.gd}</p></div></article>`).join('');
 document.querySelectorAll('.mini').forEach((s,i)=>fit(s,draw(V[i])));document.querySelectorAll('.big').forEach((s,i)=>fit(s,draw(V[i])));
 }
 </script></body></html>
