@@ -34,7 +34,7 @@ text{font-family:Archivo,Arial,sans-serif;fill:var(--ink);text-anchor:middle;fon
 
 .q{fill:var(--stone);stroke:var(--fur);stroke-width:calc(var(--k)*1.2px)}.up{max-width:440px;margin-top:14px}.up svg{min-width:0!important}.map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 34px;align-items:center;margin:26px 0 8px}.map ul{margin:0;padding-left:1.1em}.map li{margin:0 0 8px;max-width:58ch}.map svg{max-width:520px}@media(max-width:760px){.map{grid-template-columns:minmax(0,1fr)}}h3{font-size:18px;margin:0 0 8px}
 </style></head><body>
-<header><p style="margin-bottom:18px"><a href="index.html">Estúdio Stormy</a> · <a href="plantas.html">Plantas na frente</a> · <a href="3d.html">Maquete 3D</a></p><h1>O estúdio no canto do fundo</h1>
+<header><p style="margin-bottom:18px"><a href="index.html">Estúdio Stormy</a> · <a href="plantas.html">Plantas na frente</a> · <a href="3d-fundo.html">Maquete 3D do fundo</a></p><h1>O estúdio no canto do fundo</h1>
 <p>Cinco plantas para o canto depois do Quiosque do Zé. O quiosque fica como está, a frente do terreno e o campo ficam livres.</p>
 <div class="map"><svg id="map" role="img" aria-label="Mapa do terreno com o canto do fundo destacado em verde, atrás da casa do Jorge e ao lado do Quiosque do Zé"></svg>
 <div><h3>O que muda em relação à frente</h3><ul><li>O estúdio some da vista da rua e não ocupa a frente do terreno.</li><li>O quiosque vira a área de festa, a poucos passos do estúdio.</li><li>Fica perto do Jorge, então o isolamento de som pesa mais. Cada planta mostra a distância até o muro dele.</li><li>Todo mundo entra pela rua privada, e água, luz e esgoto precisam vir de mais longe.</li></ul></div></div>
@@ -119,6 +119,7 @@ V.push(
  tx:[['Ensaio|6,00 × 6,00',3.25,2.6,'b'],['Técnica|3,30 × 2,85',1.75,8.1,'b'],['Hall',4.55,7.4],['WC',4.55,8.45],['Varanda',9.2,8.1,'b'],['Fogueira',14.2,6.9,'gt']],nl:1.75,
  g:[['perg',.5,4.7,10.4,13],['bench',1.4,11.7,2.4],['path',6.6,7.8,9.6,14.6],['bed',.3,6.2,13.6,14.4],['bed',8.1,9.4,12.9,14.4],['tree',5.6,11.4,.75],['tree',8.9,11.4,.8],['fire',14.2,4],['tree',12.4,.9,.8],['tree',16.1,8,1.1],['tree',12.5,8.2,1],['stones',[11.4,5.4],[11.4,4.6]],['hedge',16.9,17.4,.3,6.6]]});
 
+const stairE=()=>{let h=fill('stone',6.6,7.6,1.35,6.6);for(let i=0;i<=17;i++)h+=L('l',6.6,6.6-i*.25,7.6,6.6-i*.25);return h+Q('l',6.6,7.6,2.35,6.6)+Q('l',6.5,7.6,1.35,2.35)+L('r',7.1,6.3,7.1,2.7)+'<path class="r" d="M6.95 2.95L7.1 2.7L7.25 2.95"/>'};
 const core=(id,n)=>{const o=V.find(v=>v.id==id);return{w:o.w,o:o.o,d:o.d,f:o.f.slice(0,n)}};
 // x = da esquerda para a direita, y = do muro do fundo para a casa do Jorge. Canto do fundo em (22, 0).
 const PW=22,PD=18.6,M='matrix(-1 0 0 1 22 0)',R='matrix(0 1 -1 0 22 2)',C=core('corredor',14),E=core('enxuta',13),P6=core('palco',13);
@@ -150,7 +151,7 @@ const draw=o=>{let h=Q('',-1.6,PW,0,PD,'fill="var(--grass)"')+fill('stone',-1.6,
  h+=[0,1,2].map(i=>{const x=1+i*2.5;return Q('l',x,x+2.5,13.5,18.5)+Q('',x+.35,x+2.15,13.85,18.1,'rx=".5" fill="var(--car)" stroke="var(--fur)" stroke-width=".05"')+Q('n',x+.5,x+2,14.8,15.4,'rx=".15"')+Q('n',x+.5,x+2,16.9,17.4,'rx=".15"')}).join('')+T(4.75,16.4,'3 vagas','b')+T(3.4,10.6,'Entrada pela|rua privada','b')+`<path class="r" d="M-.9 11.9H2.4M2 11.6L2.4 11.9L2 12.2"/>`;
  h+=`<g clip-path="url(#lote)">`+F.tree(21.4,14.9,3.2)+'</g>'+T(20.1,15.9,'árvore|que já existe','gt');
  h+=o.g.map(([k,...a])=>F[k](...a)).join('')+o.cover.map(c=>Q('',...c,'fill="var(--deck)"')).join('');
- h+=`<g transform="${o.tf}">`+o.room.map(c=>fill('room',...c)).join('')+fill('tint',...o.tint)+o.w.map(w=>Q('w',...w)).join('')+o.o.map(opn).join('')+o.d.map(door).join('')+o.f.map(([k,...a])=>F[k](...a)).join('')+stair(...o.stair)+'</g>';
+ h+=`<g transform="${o.tf}">`+o.room.map(c=>fill('room',...c)).join('')+fill('tint',...o.tint)+o.w.map(w=>Q('w',...w)).join('')+o.o.map(opn).join('')+o.d.map(door).join('')+o.f.map(([k,...a])=>F[k](...a)).join('')+(o.id=='enxutaf'?stairE():stair(...o.stair))+'</g>';
  h+=o.ex.map(([k,...a])=>F[k](...a)).join('')+o.cover.map(c=>Q('l da',...c)).join('');
  h+=`<path d="M-1.6 0H${PW}V${PD}H-1.6" fill="none" stroke="var(--ink)" stroke-width=".16"/>`+o.tx.map(t=>T(t[1],t[2],t[0],t[3]||'',t[4]||0)).join('')+T(...o.lj,o.ljt||'laje','at',o.ljr===0?0:-90);
  const n=o.neon;h+=`<path class="neon" d="M${n[0]} ${n[2]}L${n[1]} ${n[3]||n[2]}"/>`+(n[3]?T(n[0]-.35,(n[2]+n[3])/2,'neon','ne',-90):T((n[0]+n[1])/2,n[2]+.5,'neon','ne'));
@@ -164,7 +165,7 @@ const upper=()=>{let h=fill('stone',16.5,22,0,5.5)+Q('',20.5,22,0,5.5,'fill="var
 const fit=(s,html,vb)=>{s.setAttribute('viewBox',vb.join(' '));s.innerHTML=html;const f=()=>{const k=vb[2]/(s.clientWidth||760);s.style.setProperty('--k',k);s.querySelectorAll('[data-dy]').forEach(t=>t.setAttribute('dy',t.dataset.dy*k))};new ResizeObserver(f).observe(s);f()};
 const VB=[-1.7,-1.3,25.3,21];
 document.getElementById('nav').innerHTML=B.map(o=>`<a href="#${o.id}"><svg class="mini" aria-hidden="true"></svg><b>${o.n}</b><span>${o.s}, sala ${o.m} × ${o.m}</span></a>`).join('');
-document.getElementById('main').innerHTML=B.map(o=>`<article id="${o.id}"><div class="scroll"><svg class="big" role="img" aria-label="Planta: ${o.n}"></svg>${o.up?'<div class="up"><h3>Piso de cima</h3><svg class="sup" role="img" aria-label="Piso de cima do sobrado"></svg></div>':''}</div><div><h2>${o.n}</h2><p>${o.t}</p><dl><dt>Sala de ensaio</dt><dd>${o.m} × ${o.m} m</dd><dt>Área fechada</dt><dd>${o.a[0]} m²</dd><dt>Varanda coberta</dt><dd>${o.a[1]} m²</dd><dt>Até o muro do Jorge</dt><dd>${n1(o.dj)} m</dd></dl><p class="gd">${o.gd}</p></div></article>`).join('');
+document.getElementById('main').innerHTML=B.map(o=>`<article id="${o.id}"><div class="scroll"><svg class="big" role="img" aria-label="Planta: ${o.n}"></svg>${o.up?'<div class="up"><h3>Piso de cima</h3><svg class="sup" role="img" aria-label="Piso de cima do sobrado"></svg></div>':''}</div><div><h2>${o.n}</h2><p>${o.t}</p><dl><dt>Sala de ensaio</dt><dd>${o.m} × ${o.m} m</dd><dt>Área fechada</dt><dd>${o.a[0]} m²</dd><dt>Varanda coberta</dt><dd>${o.a[1]} m²</dd><dt>Até o muro do Jorge</dt><dd>${n1(o.dj)} m</dd></dl><p class="gd">${o.gd}</p><p style="margin-top:12px"><a href="3d-fundo.html#${o.id}">Ver em 3D</a></p></div></article>`).join('');
 const clip=`<defs><clipPath id="lote"><rect x="-1.6" y="0" width="23.6" height="18.6"/></clipPath></defs>`;
 document.querySelectorAll('.mini').forEach((s,i)=>fit(s,(i?'':clip)+draw(B[i]),VB));document.querySelectorAll('.big').forEach((s,i)=>fit(s,draw(B[i]),VB));document.querySelectorAll('.sup').forEach(s=>fit(s,upper(),[13.6,-.4,9,10.4]));document.querySelectorAll('.scroll').forEach(e=>e.scrollLeft=9999);
 // mapa do lote: u ao longo da rua, v para dentro

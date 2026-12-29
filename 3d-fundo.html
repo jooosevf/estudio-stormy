@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Estúdio Stormy no fundo, em 3D</title>
+<meta name="claude:search" content="Três opções de um pequeno estúdio musical, o Estúdio Stormy, encostado no muro à esquerda do terreno da família: com sala e copa, compacta e sobrado estreito. Traz maquete 3D giratória do lugar com as casas, o campo e a rua privada, implantação sobre imagem de satélite e planta baixa cotada de cada opção. Desenhos em preto com destaque cor de tijolo.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171a);--ink:light-dark(#15171a,#f2f0ec);--soft:light-dark(#5c6065,#b2b0ac);--acc:light-dark(#b23c1e,#ff8c66);--tint:light-dark(#f8e6df,#40251c);--pave:light-dark(#ecebe8,#26292d);--fur:light-dark(#8b8f94,#8d9095)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+header,section{padding:clamp(24px,3.5vw,44px) max(5vw,16px);max-width:1240px;margin:auto}
+header{padding-bottom:16px}
+section{border-top:3px solid var(--ink)}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;margin:0 0 10px;text-wrap:balance}
+h2{font-size:26px;line-height:1.15;margin:0 0 6px}h3{font-size:18px;margin:20px 0 0}
+p{margin:0;max-width:68ch}a{color:var(--acc)}.s{color:var(--soft);font-size:15px}
+button{font:600 15px/1.25 Archivo,Arial,sans-serif;min-height:44px;padding:8px 14px;border:1px solid var(--soft);border-radius:6px;background:var(--bg);color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#ops{position:sticky;top:0;z-index:5;opacity:.985;background:var(--bg);display:flex;gap:8px;padding:10px max(5vw,16px);max-width:1240px;margin:auto}
+#ops button{flex:1;padding:8px 6px}
+#ops button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+#sum{padding:6px max(5vw,16px) 20px;max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 40px}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}dt{color:var(--soft);font-size:14px;line-height:1.3}dd{margin:0;font-size:24px;font-weight:800;line-height:1.15}
+#stage{position:relative;overflow:hidden;background:#a9c4d6;height:min(72vh,640px);min-height:420px}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#msg{position:absolute;inset:0;display:grid;place-items:center;color:#17191b;padding:24px;text-align:center}
+#leg{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:12px;z-index:3;background:#17191be0;color:#fff;border-color:#ffffff66}#labels[hidden]{display:none}
+.lb{position:absolute;left:0;top:0;pointer-events:none;background:#17191be0;color:#fff;font-size:13px;line-height:1.25;padding:4px 8px;border-radius:4px;white-space:nowrap}.lb.st{background:#b23c1e}
+#views{display:flex;gap:6px;overflow-x:auto;padding:12px max(5vw,16px) 0;max-width:1240px;margin:auto}
+#views button{flex:none}#views button[aria-pressed=true],#seasons button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#sun{display:grid;grid-template-columns:auto minmax(120px,1fr) auto;gap:8px 20px;align-items:center;padding:10px max(5vw,16px) 30px;max-width:1240px;margin:auto}
+#seasons{display:flex;gap:6px}input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--acc)}
+#sunh{font-weight:600}
+.scroll{overflow-x:auto;margin:16px 0}svg{display:block;width:100%;height:auto}#s1{min-width:640px}
+#plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:0 32px}#plans svg{min-width:430px;max-width:640px}
+text{font-family:Archivo,Arial,sans-serif;fill:var(--ink);text-anchor:middle;font-size:calc(var(--k)*13px)}
+.b{font-weight:600;font-size:calc(var(--k)*14px)}.a{fill:var(--acc)}
+.w{fill:var(--ink)}.f{fill:none;stroke:var(--fur);stroke-width:calc(var(--k)*1.2px)}.l{fill:none;stroke:var(--ink);stroke-width:calc(var(--k)*1.2px)}.g{stroke:var(--ink);stroke-width:calc(var(--k)*1.2px);fill:var(--bg)}
+.d{stroke:var(--soft);stroke-width:calc(var(--k)*1px);fill:none}.dt{fill:var(--soft)}
+.r{fill:none;stroke:var(--acc);stroke-width:calc(var(--k)*2px)}.da{stroke-dasharray:calc(var(--k)*6px) calc(var(--k)*5px)}
+#s1 text{fill:#fff;font-weight:600;paint-order:stroke;stroke:#000c;stroke-width:calc(var(--k)*4px);stroke-linejoin:round}#s1 .d{stroke:#fff}
+ul{margin:14px 0 0;padding-left:20px;max-width:68ch}li+li{margin-top:6px}
+@media(max-width:700px){#sum{grid-template-columns:minmax(0,1fr)}#sun{grid-template-columns:minmax(0,1fr);gap:4px}dd{font-size:20px}#ops button{font-size:14px}}
+@media(max-width:760px){#ops{overflow-x:auto;justify-content:flex-start}#ops button{flex:none}}</style></head><body>
+<header><p style="margin-bottom:18px"><a href="index.html" style="color:var(--acc)">Estúdio Stormy</a> · <a href="fundo.html">Plantas no fundo</a> · <a href="3d.html">3D na frente do terreno</a></p><h1>O estúdio no canto do fundo</h1>
+<p>As cinco versões depois do Quiosque do Zé, em 3D. A frente do terreno e o campo ficam como hoje.</p></header>
+<div id="ops"></div>
+<div id="sum"><p id="desc"></p><dl id="nums"></dl></div>
+<div id="stage"><canvas id="c" aria-label="Maquete 3D do terreno. Arraste para girar, use a roda ou dois dedos para aproximar."></canvas><div id="labels"></div><button id="leg" type="button">Ocultar legendas</button><div id="msg">Montando a maquete…</div></div>
+<div id="views"></div>
+<div id="sun"><span id="sunh"></span><input type="range" id="hour" min="6" max="20" step="0.1" aria-labelledby="sunh"><div id="seasons"></div></div>
+<p id="leve" class="s" hidden style="max-width:1240px;margin:auto;padding:0 max(5vw,16px) 24px">Versão leve: este navegador está sem a placa de vídeo. Para ver a versão completa, ligue a aceleração gráfica nas configurações dele e reabra a página.</p>
+<section><p><a id="pl" href="fundo.html">Ver a planta desta versão</a></p>
+<p class="s" style="margin-top:16px">Estudo inicial, sem valor de projeto. Medidas de satélite, com margem de uns 10%. As alturas do quiosque e dos muros são estimadas, e o terreno foi tratado como plano.</p></section>
+<script src="lib/fundo_ops.js?v=1"></script>
+<script>{const $=i=>document.getElementById(i),n=x=>String(x).replace('.',',');$('ops').innerHTML=Object.keys(OPS).map(k=>`<button id="op-${k}" data-k="${k}">${OPS[k].n}</button>`).join('');
+const show=k=>{const o=OPS[k];for(const q of $('ops').children)q.setAttribute('aria-pressed',q.dataset.k==k);$('desc').textContent=o.t;$('nums').innerHTML=[['Área fechada',o.m[0]+' m²'],['Varanda',o.m[1]+' m²'],['Até o muro do Jorge',n(o.m[2])+' m']].map(q=>`<div><dt>${q[0]}</dt><dd>${q[1]}</dd></div>`).join('');$('pl').href='fundo.html#'+k};
+$('ops').onclick=e=>{const q=e.target.closest('button');if(q){show(q.dataset.k);history.replaceState(null,'','#'+q.dataset.k);dispatchEvent(new CustomEvent('opcao',{detail:q.dataset.k}))}};show(OPS[location.hash.slice(1)]?location.hash.slice(1):Object.keys(OPS)[0])}</script>
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="lib/maquete.js?v=11"></script></body></html>
