@@ -45,7 +45,7 @@ ul{margin:14px 0 0;padding-left:20px;max-width:68ch}li+li{margin-top:6px}
 @media(max-width:700px){#sum{grid-template-columns:minmax(0,1fr)}#sun{grid-template-columns:minmax(0,1fr);gap:4px}dd{font-size:20px}#ops button{font-size:14px}}
 @media(max-width:760px){#ops{overflow-x:auto;justify-content:flex-start}#ops button{flex:none}}</style></head><body>
 <header><p style="margin-bottom:18px"><a href="index.html" style="color:var(--acc)">Estúdio Stormy</a> · <a href="fundo.html">Plantas no fundo</a> · <a href="3d.html">3D na frente do terreno</a></p><h1>O estúdio no canto do fundo</h1>
-<p>As cinco versões depois do Quiosque do Zé, em 3D. A frente do terreno e o campo ficam como hoje.</p></header>
+<p>As sete versões depois do Quiosque do Zé, em 3D. A frente do terreno e o campo ficam como hoje.</p></header>
 <div id="ops"></div>
 <div id="sum"><p id="desc"></p><dl id="nums"></dl></div>
 <div id="stage"><canvas id="c" aria-label="Maquete 3D do terreno. Arraste para girar, use a roda ou dois dedos para aproximar."></canvas><div id="labels"></div><button id="leg" type="button">Ocultar legendas</button><div id="msg">Montando a maquete…</div></div>
@@ -54,10 +54,10 @@ ul{margin:14px 0 0;padding-left:20px;max-width:68ch}li+li{margin-top:6px}
 <p id="leve" class="s" hidden style="max-width:1240px;margin:auto;padding:0 max(5vw,16px) 24px">Versão leve: este navegador está sem a placa de vídeo. Para ver a versão completa, ligue a aceleração gráfica nas configurações dele e reabra a página.</p>
 <section><p><a id="pl" href="fundo.html">Ver a planta desta versão</a></p>
 <p class="s" style="margin-top:16px">Estudo inicial, sem valor de projeto. Medidas de satélite, com margem de uns 10%. As alturas do quiosque e dos muros são estimadas, e o terreno foi tratado como plano.</p></section>
-<script src="lib/fundo_ops.js?v=1"></script>
+<script src="lib/fundo_ops.js?v=2"></script>
 <script>{const $=i=>document.getElementById(i),n=x=>String(x).replace('.',',');$('ops').innerHTML=Object.keys(OPS).map(k=>`<button id="op-${k}" data-k="${k}">${OPS[k].n}</button>`).join('');
-const show=k=>{const o=OPS[k];for(const q of $('ops').children)q.setAttribute('aria-pressed',q.dataset.k==k);$('desc').textContent=o.t;$('nums').innerHTML=[['Área fechada',o.m[0]+' m²'],['Varanda',o.m[1]+' m²'],['Até o muro do Jorge',n(o.m[2])+' m']].map(q=>`<div><dt>${q[0]}</dt><dd>${q[1]}</dd></div>`).join('');$('pl').href='fundo.html#'+k};
+const show=k=>{const o=OPS[k];for(const q of $('ops').children)q.setAttribute('aria-pressed',q.dataset.k==k);$('desc').textContent=o.t;$('nums').innerHTML=[['Área fechada',o.m[0]+' m²'],['Varanda',o.m[1]+' m²'],['Até o muro do Jorge',n(o.m[2])+' m'],['Da sala à casa dele','uns '+o.m[3]+' m']].map(q=>`<div><dt>${q[0]}</dt><dd>${q[1]}</dd></div>`).join('');$('pl').href='fundo.html#'+k};
 $('ops').onclick=e=>{const q=e.target.closest('button');if(q){show(q.dataset.k);history.replaceState(null,'','#'+q.dataset.k);dispatchEvent(new CustomEvent('opcao',{detail:q.dataset.k}))}};show(OPS[location.hash.slice(1)]?location.hash.slice(1):Object.keys(OPS)[0])}</script>
 <script src="lib/three.min.js"></script>
 <script src="lib/OrbitControls.js"></script>
-<script src="lib/maquete.js?v=11"></script></body></html>
+<script src="lib/maquete.js?v=12"></script></body></html>
