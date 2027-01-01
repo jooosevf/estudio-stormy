@@ -43,9 +43,9 @@ text{font-family:Archivo,Arial,sans-serif;fill:var(--ink);text-anchor:middle;fon
 #s1 text{fill:#fff;font-weight:600;paint-order:stroke;stroke:#000c;stroke-width:calc(var(--k)*4px);stroke-linejoin:round}#s1 .d{stroke:#fff}
 ul{margin:14px 0 0;padding-left:20px;max-width:68ch}li+li{margin-top:6px}
 @media(max-width:700px){#sum{grid-template-columns:minmax(0,1fr)}#sun{grid-template-columns:minmax(0,1fr);gap:4px}dd{font-size:20px}#ops button{font-size:14px}}
-</style></head><body>
+</style><link rel="stylesheet" href="lib/planta.css?v=1"></head><body>
 <header><p style="margin-bottom:18px"><a href="index.html" style="color:var(--acc)">Estúdio Stormy</a> · <a href="plantas.html">Plantas</a> · <a href="3d-fundo.html">3D no fundo do terreno</a></p><h1>Estúdio à esquerda, encostado no muro</h1>
-<p>Carros e escada da laje ficam à direita, com entrada direto pela rua. Em todas as opções cabem três carros, a sala de ensaio tem 5 × 5 m e o campo fica do tamanho de hoje.</p></header>
+<p>Carros e escada da laje ficam à direita, com entrada direto pela rua. Em todas as opções cabem três carros e o campo fica do tamanho de hoje.</p></header>
 <div id="ops"></div>
 <div id="sum"><p id="desc"></p><dl id="nums"></dl></div>
 <div id="stage"><canvas id="c" aria-label="Maquete 3D do terreno. Arraste para girar, use a roda ou dois dedos para aproximar."></canvas><div id="labels"></div><button id="leg" type="button">Ocultar legendas</button><div id="msg">Montando a maquete…</div></div>
@@ -57,7 +57,7 @@ ul{margin:14px 0 0;padding-left:20px;max-width:68ch}li+li{margin-top:6px}
 <div class="scroll"><svg id="s1" role="img" aria-label="Implantação sobre imagem de satélite"></svg></div>
 <p class="s">Imagem de satélite: Google, girada para deixar a rua embaixo e com as marcações apagadas. Medidas com margem de uns 10%. A divisa legal só a matrícula ou um topógrafo confirma.</p></section>
 <section><h2>Planta baixa</h2><p class="s">Medidas em metros. A rua fica embaixo.</p><div id="plans"></div>
-<ul><li>Uma sala quadrada reforça alguns graves, então 5 × 5 m pede mais tratamento acústico nos cantos.</li>
+<ul><li>A planta principal tem 13,85 m de comprimento. Ela passa uns 4 m da área azul e fica ao lado do campo, que anda 1,3 m para o lado sem perder tamanho.</li><li>Uma sala quadrada reforça alguns graves, então 5 × 5 m pede mais tratamento acústico nos cantos.</li>
 <li>A sala não tem janela para fora, para o som não vazar. Precisa de ar-condicionado e renovação de ar com duto silenciado.</li>
 <li>O estúdio fica encostado no campo, então vale uma tela atrás dele para segurar a bola.</li>
 <li>A construção para a 5 m da frente do terreno, que é o recuo mínimo do <a href="https://www.joinville.sc.gov.br/wp-content/uploads/2026/01/Anexo-VII-LOT-atualizado-19012026.pdf">quadro da prefeitura de Joinville</a>. Esse espaço vira um pátio aberto.</li>
@@ -88,6 +88,9 @@ sobrado:{n:'Sobrado estreito',t:'A técnica sobe para o segundo piso, ao lado do
  rooms:[['Ensaio e gravação','5,00 × 5,00 m',2.75,2.45,1],['Copa','3,40 × 1,90 m',1.95,6.2],['Banh.','',4.4,6.55,2],['Varanda','5,50 × 1,95 m',4.15,7.98]],deck:[...muro,5.5,0,5.55],
  up:{r:[0,5.5,5.55,9.6],walls:[[0,5.5,5.55,5.8],[0,.25,5.8,9.6],[5.25,5.5,5.8,9.6],[.25,5.25,9.35,9.6]],open:[{r:[4.1,5,5.55,5.8],k:'p'},{r:[1.7,3.4,5.55,5.8],k:'v',y:[1,2.2]},{r:[1,4.5,9.35,9.6],k:'v',y:[.9,2.3]}],doors:[[4.1,5.55,.9,-90,0]],f:[['desk',.35,6.6,1.8],['chair',1.4,7.5],['sofa',4.35,5.15,6.9,8.8,'r'],['low',3.3,3.9,7.3,8.3]],rooms:[['Técnica e estar','5,00 × 3,55 m',2.7,6.5,1]]}}}})();
 </script>
+<script src="lib/desenho.js?v=1"></script>
+<script src="lib/principal.js?v=1"></script>
+<script>OPS={principal:PRI.frente,...OPS}</script>
 <script>
 {
 const $=i=>document.getElementById(i),P=(c,pts,s='')=>`<polygon class="${c}" points="${pts.map(p=>p.join()).join(' ')}" ${s}/>`,
@@ -116,12 +119,12 @@ const site=o=>{let h=`<rect x="${V[0]}" y="${V[1]}" width="${V[2]}" height="${V[
  h+=T(o.x+o.W/2,y0+3.6,'Estúdio|'+`${n2(o.W)} × ${n2(o.T)}`,'b')+T(o.park+3.75,-6.4,'3 vagas','b')+T(15,-29,'Campo','b')+T(33.6,-14,'Rua privada','b',-90)+T(45,-13.5,'Casa do|Jason','b')+T(59.3,-12,'Casa da|vó Benta','b')+T(51.5,-29.5,'Casa do Jorge','b')+T(48.5,-48.8,'Quiosque do Zé','b');
  h+=dim(.6,1.6,17.9,1.6,'',.9)+T(20.4,2.1,'17,5 m')+Q('',.12,9.6,-5,-.1,'fill="#d9c4a0" fill-opacity=".75" stroke="#b23c1e" stroke-width=".12" stroke-dasharray=".5 .4"')+T(4.8,-2.3,'recuo de 5 m')+T(-2,-7.3,'14,5 m','',-90)+`<g transform="translate(65 -51.5) rotate(47.1)"><path d="M0 -2.4L.85 1.2L0 .5L-.85 1.2Z" fill="#fff" stroke="#000" stroke-width=".12"/></g>`+T(67.7,-53,'N','b');return h};
 $('ops').innerHTML=Object.keys(OPS).map(k=>`<button id="op-${k}" data-k="${k}">${OPS[k].n}</button>`).join('');
-let cur;const show=k=>{cur=k;const o=OPS[k];for(const q of $('ops').children)q.setAttribute('aria-pressed',q.dataset.k==k);$('desc').textContent=o.t;$('nums').innerHTML=`<div><dt>Área fechada</dt><dd>${o.m[0]} m²</dd></div><div><dt>Varanda</dt><dd>${o.m[1]} m²</dd></div><div><dt>${o.up?'Terraço':'Laje'}</dt><dd>${o.m[2]} m²</dd></div>`;
- fit($('s1'),...V,site(o));$('plans').innerHTML=[['Térreo'],[o.up?'Segundo piso':'Laje']].map((q,i)=>`<div><h3>${q[0]}</h3><div class="scroll"><svg id="p${i}" role="img" aria-label="${q[0]}, ${o.n}"></svg></div></div>`).join('');fit($('p0'),...VB,o.T+1.5,ground(o));fit($('p1'),...VB,o.T+1.5,deck(o))};
+let cur;const show=k=>{cur=k;const o=OPS[k];for(const q of $('ops').children)q.setAttribute('aria-pressed',q.dataset.k==k);$('desc').textContent=o.t;$('nums').innerHTML=`<div><dt>Área fechada</dt><dd>${o.m[0]} m²</dd></div><div><dt>${o.mv||'Varanda'}</dt><dd>${o.m[1]} m²</dd></div><div><dt>${o.up?'Terraço':'Laje'}</dt><dd>${o.m[2]} m²</dd></div>`;
+ fit($('s1'),...V,site(o));$('plans').innerHTML=[['Térreo'],[o.up?'Segundo piso':'Laje']].map((q,i)=>`<div><h3>${q[0]}</h3><div class="scroll"><svg id="p${i}" role="img" aria-label="${q[0]}, ${o.n}"></svg></div></div>`).join('');if(o.gen){const v=[-2,-1,10.8,o.T+1.6];$('p0').classList.add('pl');$('p1').classList.add('pl');PL.fit($('p0'),v,PRI.terreo(o));PL.fit($('p1'),v,PRI.laje(o))}else{fit($('p0'),...VB,o.T+1.5,ground(o));fit($('p1'),...VB,o.T+1.5,deck(o))}};
 $('ops').onclick=e=>{const q=e.target.closest('button');if(q){show(q.dataset.k);dispatchEvent(new CustomEvent('opcao',{detail:q.dataset.k}))}};
-show('ideia');
+show(OPS[location.hash.slice(1)]?location.hash.slice(1):'principal');
 }
 </script>
 <script src="lib/three.min.js"></script>
 <script src="lib/OrbitControls.js"></script>
-<script src="lib/maquete.js?v=12"></script></body></html>
+<script src="lib/maquete.js?v=13"></script></body></html>
