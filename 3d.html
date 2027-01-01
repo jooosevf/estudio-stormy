@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<title>Plantas do Estúdio Stormy</title>
-<meta name="claude:search" content="Três opções de um pequeno estúdio musical, o Estúdio Stormy, encostado no muro à esquerda do terreno da família: com sala e copa, compacta e sobrado estreito. Traz maquete 3D giratória do lugar com as casas, o campo e a rua privada, implantação sobre imagem de satélite e planta baixa cotada de cada opção. Desenhos em preto com destaque cor de tijolo.">
+<title>3D na frente · Estúdio Stormy</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -43,44 +42,38 @@ text{font-family:Archivo,Arial,sans-serif;fill:var(--ink);text-anchor:middle;fon
 #s1 text{fill:#fff;font-weight:600;paint-order:stroke;stroke:#000c;stroke-width:calc(var(--k)*4px);stroke-linejoin:round}#s1 .d{stroke:#fff}
 ul{margin:14px 0 0;padding-left:20px;max-width:68ch}li+li{margin-top:6px}
 @media(max-width:700px){#sum{grid-template-columns:minmax(0,1fr)}#sun{grid-template-columns:minmax(0,1fr);gap:4px}dd{font-size:20px}#ops button{font-size:14px}}
-</style><link rel="stylesheet" href="lib/planta.css?v=1"></head><body>
-<header><p style="margin-bottom:18px"><a href="index.html" style="color:var(--acc)">Estúdio Stormy</a> · <a href="plantas.html">Plantas</a> · <a href="3d-fundo.html">3D no fundo do terreno</a></p><h1>Estúdio à esquerda, encostado no muro</h1>
-<p>Carros e escada da laje ficam à direita, com entrada direto pela rua. Em todas as opções cabem três carros e o campo fica do tamanho de hoje.</p></header>
+#sum{display:block!important}#sum dl{max-width:620px}</style><link rel="stylesheet" href="lib/planta.css?v=1"></head><body>
+<header><p style="margin-bottom:18px"><a href="index.html" style="color:var(--acc)">Estúdio Stormy</a> · <a href="plantas.html">Plantas</a> · <a href="3d-fundo.html">3D no fundo do terreno</a></p><h1>3D na frente do terreno</h1></header>
 <div id="ops"></div>
-<div id="sum"><p id="desc"></p><dl id="nums"></dl></div>
+<div id="sum"><dl id="nums"></dl></div>
 <div id="stage"><canvas id="c" aria-label="Maquete 3D do terreno. Arraste para girar, use a roda ou dois dedos para aproximar."></canvas><div id="labels"></div><button id="leg" type="button">Ocultar legendas</button><div id="msg">Montando a maquete…</div></div>
 <div id="views"></div>
 <div id="sun"><span id="sunh"></span><input type="range" id="hour" min="6" max="20" step="0.1" aria-labelledby="sunh"><div id="seasons"></div></div>
 <p id="leve" class="s" hidden style="max-width:1240px;margin:auto;padding:0 max(5vw,16px) 24px">Versão leve: este navegador está sem a placa de vídeo. Para ver a versão completa, ligue a aceleração gráfica nas configurações dele e reabra a página.</p>
 <section><h2>Onde fica no terreno</h2>
-<p>O azul é a área pedida, o vermelho é o estúdio e o amarelo é a rua privada, que continua livre.</p>
+<p>Azul: área marcada. Vermelho: estúdio. Amarelo: rua privada.</p>
 <div class="scroll"><svg id="s1" role="img" aria-label="Implantação sobre imagem de satélite"></svg></div>
-<p class="s">Imagem de satélite: Google, girada para deixar a rua embaixo e com as marcações apagadas. Medidas com margem de uns 10%. A divisa legal só a matrícula ou um topógrafo confirma.</p></section>
+<p class="s">Imagem de satélite: Google.</p></section>
 <section><h2>Planta baixa</h2><p class="s">Medidas em metros. A rua fica embaixo.</p><div id="plans"></div>
-<ul><li>A planta principal tem 13,85 m de comprimento. Ela passa uns 4 m da área azul e fica ao lado do campo, que anda 1,3 m para o lado sem perder tamanho.</li><li>Uma sala quadrada reforça alguns graves, então 5 × 5 m pede mais tratamento acústico nos cantos.</li>
-<li>A sala não tem janela para fora, para o som não vazar. Precisa de ar-condicionado e renovação de ar com duto silenciado.</li>
-<li>O estúdio fica encostado no campo, então vale uma tela atrás dele para segurar a bola.</li>
-<li>A construção para a 5 m da frente do terreno, que é o recuo mínimo do <a href="https://www.joinville.sc.gov.br/wp-content/uploads/2026/01/Anexo-VII-LOT-atualizado-19012026.pdf">quadro da prefeitura de Joinville</a>. Esse espaço vira um pátio aberto.</li>
-<li>O mesmo quadro permite encostar na divisa até 9 m de altura, dentro de um limite do perímetro do lote. A parede do muro fica sem janela, e a parte usada da laje começa a 1,5 m dele, como pede o Código Civil.</li>
-<li>O sol some atrás do prédio vizinho cerca de duas horas e meia antes do pôr em dezembro, uma hora e quarenta em março e meia hora em junho.</li></ul>
-<p class="s" style="margin-top:16px">Estudo inicial, sem valor de projeto. Alturas estimadas pelo Street View e terreno tratado como plano. Recuos, estrutura e aprovação na prefeitura dependem de um arquiteto ou engenheiro.</p></section>
+
+<p class="s" style="margin-top:16px">Medidas por satélite, com margem de uns 10%. Estudo sem valor de projeto.</p></section>
 <script>// Opções do estúdio. Metros. x = largura (0 = muro do prédio), z = 0 no fundo, cresce para a rua. Um só dado alimenta a planta e o 3D.
 window.OPS=(()=>{
 const muro=[1.5]; // recuo do terraço em relação ao muro
 return {
-ideia:{n:'Com sala e copa',t:'Construção encostada no muro, carros e escada à direita. É a que dá mais espaço por dentro: técnica maior, com sofá, e uma sala com copa.',sx:4.15,W:9.4,C:7.8,T:9.6,x:.12,vf:5,park:9.9,zs:8.7,out:[5.5,11.6],m:[73,17,76],
+ideia:{n:'Com sala e copa',sx:4.15,W:9.4,C:7.8,T:9.6,x:.12,vf:5,park:9.9,zs:8.7,out:[5.5,11.6],m:[73,17,76],
  walls:[[0,9.4,0,.25],[0,.25,.25,7.8],[9.15,9.4,.25,7.8],[3.9,4.15,.25,5.25],[.25,3.9,3.1,3.25],[1.85,1.95,3.25,5.25],[.25,9.15,5.25,5.5],[.25,9.15,7.6,7.8]],
  open:[{r:[3.9,4.15,.8,2.3],k:'v',y:[1,2.1]},{r:[3.9,4.15,3.6,4.5],k:'p'},{r:[2.6,3.4,3.1,3.25],k:'p'},{r:[2.5,3.4,5.25,5.5],k:'p'},{r:[.85,1.65,5.25,5.5],k:'p'},{r:[3.2,7.4,7.6,7.8],k:'g'},{r:[.8,2.2,7.6,7.8],k:'v',y:[1,2.2]}],
  doors:[[4.15,3.6,.9,0,90],[2.6,3.1,.8,-90,0],[2.5,5.5,.9,90,0],[.85,5.5,.8,90,0]],
  f:[['drum',6.6,1.3],['amp',8.75,2.3],['amp',8.75,3.3],['amp',8.75,.7],['keys',7,4.85],['mic',5.5,2.9],['mic',6.6,3.6],['mic',7.8,3.9],['desk',3.1,.75,1.6,1],['chair',2.75,1.5,1],['sofa',.35,1.15,.5,2.4,'l'],['wc',.48,4.8],['sink',1.35,3.4],['counter',4.1,6.8,5.55,6.1],['table',5.9,6.85,1.2],['sofa',8.3,9.1,5.7,7.4,'r'],['low',7.4,7.95,6.1,6.95],['grill',8.2,7.95],['counter',6.7,8.1,7.85,8.4],['bench',3.4,8.75,2.4]],
  rooms:[['Ensaio e gravação','5,00 × 5,00 m',6.65,2.75,1],['Técnica','3,65 × 2,85 m',2.1,.75,1],['Ante-','câmara',2.95,4.3,2],['Banh.','',1.05,4.35,2],['Sala e copa','8,90 × 2,10 m',2.6,6.85,1],['Varanda','9,40 × 1,80 m',1.75,8.6,1]],deck:[...muro,9.4,0,9.6]},
-compacta:{n:'Compacta',t:'Só o essencial para tocar e gravar. A convivência fica na varanda. É a menor construção.',sx:2.9,W:8.15,C:5.5,T:8,x:.12,vf:5,park:9.9,out:[5.5,11.6],m:[45,20,53],
+compacta:{n:'Compacta',sx:2.9,W:8.15,C:5.5,T:8,x:.12,vf:5,park:9.9,out:[5.5,11.6],m:[45,20,53],
  walls:[[0,8.15,0,.25],[0,.25,.25,5.5],[7.9,8.15,.25,5.5],[2.65,2.9,.25,5.25],[.25,2.65,2.75,2.9],[1.5,1.6,2.9,5.25],[.25,7.9,5.25,5.5]],
  open:[{r:[2.65,2.9,.5,1.8],k:'v',y:[1,2.1]},{r:[2.65,2.9,3.2,4.1],k:'p'},{r:[1.75,2.55,2.75,2.9],k:'p'},{r:[1.67,2.57,5.25,5.5],k:'p'},{r:[.55,1.35,5.25,5.5],k:'p'}],
  doors:[[2.9,3.2,.9,0,90],[2.55,2.75,.8,-90,-180],[1.67,5.5,.9,90,0],[.55,5.5,.8,90,0]],
  f:[['drum',5.45,1.3],['amp',7.5,2.3],['amp',7.5,3.3],['amp',7.5,.65],['keys',5.75,4.85],['mic',4,3],['mic',5.25,3.8],['mic',6.55,3.9],['desk',1.9,.45,1.4,1],['chair',1.55,1.5,1],['wc',.48,4.1],['sink',.95,3.05],['grill',6.95,5.65],['counter',5.1,6.9,5.55,6.1],['bench',3.4,7.15,2.2]],
  rooms:[['Ensaio e gravação','5,00 × 5,00 m',5.4,2.6,1],['Técnica','2,40 × 2,50',1.17,.75],['Ante-','câmara',2.12,4.35,2],['Banh.','',.95,4.9,2],['Varanda','8,15 × 2,50 m',1.75,7.1]],deck:[...muro,8.15,0,8]},
-sobrado:{n:'Sobrado estreito',t:'A técnica sobe para o segundo piso, ao lado do terraço. Ocupa menos frente, mas a obra é mais complexa e a técnica acompanha a sala por câmera.',sx:.25,W:5.5,C:7.65,T:9.6,x:.12,vf:5,park:7.6,out:[5.5,11.6],m:[64,11,22],
+sobrado:{n:'Sobrado estreito',sx:.25,W:5.5,C:7.65,T:9.6,x:.12,vf:5,park:7.6,out:[5.5,11.6],m:[64,11,22],
  walls:[[0,5.5,0,.25],[0,.25,.25,7.65],[5.25,5.5,.25,7.65],[.25,5.25,5.25,5.5],[3.65,3.75,5.5,7.4],[.25,5.25,7.4,7.65]],
  open:[{r:[2.5,3.4,5.25,5.5],k:'p'},{r:[2.4,3.3,7.4,7.65],k:'p'},{r:[3.65,3.75,6.4,7.2],k:'p'},{r:[.9,1.8,7.4,7.65],k:'v',y:[1,2.2]},{r:[5.25,5.5,5.9,6.5],k:'v',y:[1.8,2.4]}],
  doors:[[2.5,5.25,.9,-90,0],[2.4,7.65,.9,90,0],[3.65,6.4,.8,90,180]],
@@ -89,7 +82,7 @@ sobrado:{n:'Sobrado estreito',t:'A técnica sobe para o segundo piso, ao lado do
  up:{r:[0,5.5,5.55,9.6],walls:[[0,5.5,5.55,5.8],[0,.25,5.8,9.6],[5.25,5.5,5.8,9.6],[.25,5.25,9.35,9.6]],open:[{r:[4.1,5,5.55,5.8],k:'p'},{r:[1.7,3.4,5.55,5.8],k:'v',y:[1,2.2]},{r:[1,4.5,9.35,9.6],k:'v',y:[.9,2.3]}],doors:[[4.1,5.55,.9,-90,0]],f:[['desk',.35,6.6,1.8],['chair',1.4,7.5],['sofa',4.35,5.15,6.9,8.8,'r'],['low',3.3,3.9,7.3,8.3]],rooms:[['Técnica e estar','5,00 × 3,55 m',2.7,6.5,1]]}}}})();
 </script>
 <script src="lib/desenho.js?v=2"></script>
-<script src="lib/principal.js?v=2"></script>
+<script src="lib/principal.js?v=3"></script>
 <script>OPS={principal:PRI.frente,...OPS}</script>
 <script>
 {
@@ -119,7 +112,7 @@ const site=o=>{let h=`<rect x="${V[0]}" y="${V[1]}" width="${V[2]}" height="${V[
  h+=T(o.x+o.W/2,y0+3.6,'Estúdio|'+`${n2(o.W)} × ${n2(o.T)}`,'b')+T(o.park+3.75,-6.4,'3 vagas','b')+T(15,-29,'Campo','b')+T(33.6,-14,'Rua privada','b',-90)+T(45,-13.5,'Casa do|Jason','b')+T(59.3,-12,'Casa da|vó Benta','b')+T(51.5,-29.5,'Casa do Jorge','b')+T(48.5,-48.8,'Rancho do Zé','b');
  h+=dim(.6,1.6,17.9,1.6,'',.9)+T(20.4,2.1,'17,5 m')+Q('',.12,9.6,-5,-.1,'fill="#d9c4a0" fill-opacity=".75" stroke="#b23c1e" stroke-width=".12" stroke-dasharray=".5 .4"')+T(4.8,-2.3,'recuo de 5 m')+T(-2,-7.3,'14,5 m','',-90)+`<g transform="translate(65 -51.5) rotate(47.1)"><path d="M0 -2.4L.85 1.2L0 .5L-.85 1.2Z" fill="#fff" stroke="#000" stroke-width=".12"/></g>`+T(67.7,-53,'N','b');return h};
 $('ops').innerHTML=Object.keys(OPS).map(k=>`<button id="op-${k}" data-k="${k}">${OPS[k].n}</button>`).join('');
-let cur;const show=k=>{cur=k;const o=OPS[k];for(const q of $('ops').children)q.setAttribute('aria-pressed',q.dataset.k==k);$('desc').textContent=o.t;$('nums').innerHTML=`<div><dt>Área fechada</dt><dd>${o.m[0]} m²</dd></div><div><dt>${o.mv||'Varanda'}</dt><dd>${o.m[1]} m²</dd></div><div><dt>${o.up?'Terraço':'Laje'}</dt><dd>${o.m[2]} m²</dd></div>`;
+let cur;const show=k=>{cur=k;const o=OPS[k];for(const q of $('ops').children)q.setAttribute('aria-pressed',q.dataset.k==k);$('nums').innerHTML=`<div><dt>Área fechada</dt><dd>${o.m[0]} m²</dd></div><div><dt>${o.mv||'Varanda'}</dt><dd>${o.m[1]} m²</dd></div><div><dt>${o.up?'Terraço':'Laje'}</dt><dd>${o.m[2]} m²</dd></div>`;
  fit($('s1'),...V,site(o));$('plans').innerHTML=[['Térreo'],[o.up?'Segundo piso':'Laje']].map((q,i)=>`<div><h3>${q[0]}</h3><div class="scroll"><svg id="p${i}" role="img" aria-label="${q[0]}, ${o.n}"></svg></div></div>`).join('');if(o.gen){const v=[-2,-1,10.8,o.T+1.6];$('p0').classList.add('pl');$('p1').classList.add('pl');PL.fit($('p0'),v,PRI.terreo(o));PL.fit($('p1'),v,PRI.laje(o))}else{fit($('p0'),...VB,o.T+1.5,ground(o));fit($('p1'),...VB,o.T+1.5,deck(o))}};
 $('ops').onclick=e=>{const q=e.target.closest('button');if(q){show(q.dataset.k);dispatchEvent(new CustomEvent('opcao',{detail:q.dataset.k}))}};
 show(OPS[location.hash.slice(1)]?location.hash.slice(1):'principal');

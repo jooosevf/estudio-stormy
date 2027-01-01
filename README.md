@@ -1,6 +1,6 @@
 # Estúdio Stormy
 
-Site estático da proposta do estúdio. Não tem etapa de build: são páginas HTML com CSS e JavaScript.
+Não tem etapa de build: são páginas HTML com CSS e JavaScript.
 
 - `index.html`: capa
 - `3d.html`: maquete 3D do terreno, feita com [three.js](https://threejs.org) (cópia em `lib/`). O código está em `lib/maquete.js` e as texturas, geradas para este projeto, em `tex/`
