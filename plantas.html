@@ -35,13 +35,13 @@ text{font-family:Archivo,Arial,sans-serif;fill:var(--ink);text-anchor:middle;fon
 .det{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 34px;margin-top:18px}.det svg{min-width:430px!important}.det h3{font-size:18px;margin:0 0 8px}@media(max-width:760px){.det{grid-template-columns:minmax(0,1fr)}.det svg{min-width:0!important}}</style><link rel="stylesheet" href="lib/planta.css?v=1"></head><body>
 <header><p style="margin-bottom:18px"><a href="index.html" style="color:var(--acc)">Estúdio Stormy</a> · <a href="3d.html">Maquete 3D</a> · <a href="fundo.html">Plantas no fundo</a></p><h1>Plantas do Estúdio Stormy na frente</h1>
 <h2 class="g">Planta principal</h2><nav id="navp" aria-label="Planta principal"></nav><h2 class="g">Outras nove ideias</h2>
-<p>As três primeiras têm sala de ensaio de 6 × 6 m, e as outras seis, de 5 × 5 m. Todas ficam encostadas no muro à esquerda, com escada para a laje e três vagas. O que muda é a divisão por dentro e o quintal. A linha verde marca o neon na fachada.</p>
+<p>As três primeiras têm sala de ensaio de 6 × 6 m, e as outras seis, de 5 × 5 m. Todas ficam encostadas no muro à esquerda, com escada para a laje e três vagas. O que muda é a divisão por dentro e o quintal.</p>
 <h2 class="g">Sala de 6 × 6 m</h2><nav id="nav6" aria-label="Variações com sala de 6 por 6 metros"></nav><h2 class="g">Sala de 5 × 5 m</h2><nav id="nav" aria-label="Variações com sala de 5 por 5 metros"></nav></header>
 <main id="main"></main>
 <footer><p>Para o quintal, prefira árvores de porte pequeno perto da construção, como jabuticabeira, pitangueira e manacá-da-serra-anão. Azaleia, helicônia e bromélia dão cor sem pedir muito cuidado.</p>
 <p>Área de estudo de 17,5 × 14,6 m, medida por satélite com margem de uns 10%. A construção para a 5 m da frente do terreno, que é o recuo mínimo de Joinville. Estudo inicial, sem valor de projeto: recuo, vagas no recuo, estrutura e ventilação precisam de um arquiteto.</p></footer>
-<script src="lib/desenho.js?v=1"></script>
-<script src="lib/principal.js?v=1"></script>
+<script src="lib/desenho.js?v=2"></script>
+<script src="lib/principal.js?v=2"></script>
 <script>
 {
 const {Q,O,L,fill,T,dim,n1,door,F,stair,escada,abre}=PL;
@@ -101,14 +101,13 @@ V.push(
 const PW=17.5,PD=14.6,VB=[-1.1,-1.75,19.4,17.6];
 const draw=o=>{const y=[9.6,14.6];let h=Q('',0,PW,o.gen?-5.6:0,PD,'fill="var(--grass)"')+fill('stone',9.9,17.4,9.55,PD+.7)+fill('stone',-1.1,18.3,PD+.35,PD+1.25);
  h+=o.g.map(([k,...a])=>F[k](...a)).join('')+[0,1,2].map(i=>{const x=9.9+i*2.5;return Q('l',x,x+2.5,9.6,14.6)+Q('',x+.35,x+2.15,9.95,14.2,'rx=".5" fill="var(--car)" stroke="var(--fur)" stroke-width=".05"')+Q('n',x+.5,x+2,10.9,11.5,'rx=".15"')+Q('n',x+.5,x+2,13,13.5,'rx=".15"')}).join('');
- if(o.gen){const b=PRI.terreo(PRI.frente,0).replace(/class="neon"/g,'');h+=`<path d="M7.3 -5.6V-.9H17.5" fill="none" stroke="var(--bg)" stroke-width=".12"/>`+T(12.4,-3.2,'Campo, deslocado 1,3 m','gt')+`<g transform="translate(0 -4.25)">${b}</g><path class="neon" d="M.75 9.6H5.75"/>`+T(3.25,10.1,'neon','ne')}
+ if(o.gen){const b=PRI.terreo(PRI.frente,0).replace(/class="neon"/g,'');h+=`<path d="M7.3 -5.6V-.9H17.5" fill="none" stroke="var(--bg)" stroke-width=".12"/>`+T(12.4,-3.2,'Campo, deslocado 1,3 m','gt')+`<g transform="translate(0 -4.25)">${b}</g>`}
  let b=o.cover.map(c=>Q('',...c,'fill="var(--deck)"')).join('');
  // piso interno: retângulos fechados
  b+=({ele:[[0,8.15,0,5.5],[8.15,14.5,0,4]],varandao:[[0,8.15,0,5.5]],corredor:[[0,5.5,0,9.6]],palco:[[0,9.4,0,6.5]],ala:[[0,9.4,0,6.5],[9.4,14.9,0,4.75]],enxuta:[[0,6.5,0,9.6]]}[o.id]||(o.gen?[]:[[0,o.W,0,7.8]])).map(c=>fill('room',...c)).join('')+(o.gen?'':fill('tint',o.sx,o.sx+(o.m||5),.25,.25+(o.m||5)));
  b+=o.w.map(w=>Q('w',...w)).join('')+o.o.map(r=>r[4]?Q('g',...r.slice(0,4))+(r[1]-r[0]>r[3]-r[2]?L('l',r[0],(r[2]+r[3])/2,r[1],(r[2]+r[3])/2):L('l',(r[0]+r[1])/2,r[2],(r[0]+r[1])/2,r[3])):fill('room',...r.slice(0,4))).join('')+o.d.map(door).join('')+o.f.map(([k,...a])=>F[k](...a)).join('')+o.cover.map(c=>Q('l da',...c)).join('');
  h+=o.tf?`<g transform="${o.tf}">${b}</g>`:o.flip?`<g transform="translate(0 9.6) scale(1 -1)">${b}</g>`:b;h+=(o.gen?'':stair(...o.stair))+`<path d="M0 ${o.gen?-5.6:0}V${PD}" stroke="var(--ink)" stroke-width=".16"/>`+(o.gen?Q('l da',6.5,PW,0,PD):Q('l da',0,PW,0,PD));
  h+=o.tx.map(t=>T(t[1],t[2],t[0],t[3]||'')).join('')+(o.gen?'':T(o.stair[0]+1.42,o.stair[1]-2.6,'laje','at',-90))+T(15.4,PD+.98,'Rua','dt')+T(13.65,12.45,'3 vagas','b')+T(-.28,12.2,'muro do prédio','dt',-90);
- if(!o.gen){const n={ele:[1,7.1,7.6,4.2],campo:[2.2,7.2,9.6],corredor:[5.7,9.5,9.6,6.2],palco:[1,8.4,9.6,1.75],ala:[1,8.4,8.4,4.3],enxuta:[1,5.6,9.6,3.3]}[o.id]||[1,o.W-1,9.6,(o.g[0][1]+o.g[0][2])/2];h+=`<path class="neon" d="M${n[0]} ${n[2]}H${n[1]}"/>`+(n[3]?T(n[3],n[2]+.5,'neon','ne'):'')}
  if(o.gen)return h+dim(0,-4.6,6.5,-4.6,'6,5 m')+dim(-.35,-4.25,-.35,9.6,'13,85 m');return h+dim(0,-.35,o.id=='enxuta'?6.5:o.W,-.35,n1(o.id=='enxuta'?6.5:o.W)+' m')+dim(-.35,0,-.35,o.T,n1(o.T)+' m')};
 const VP=[-1.1,-6,19.4,21.9],fit=(s,html,vb=VB)=>{s.setAttribute('viewBox',vb.join(' '));s.innerHTML=html;const f=()=>{const k=vb[2]/(s.clientWidth||760);s.style.setProperty('--k',k);s.querySelectorAll('[data-dy]').forEach(t=>t.setAttribute('dy',t.dataset.dy*k))};const ro=new ResizeObserver(f);ro.observe(s);f()};
 V.sort((a,b)=>(b.m||5)-(a.m||5));

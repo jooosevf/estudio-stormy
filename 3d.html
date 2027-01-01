@@ -88,8 +88,8 @@ sobrado:{n:'Sobrado estreito',t:'A técnica sobe para o segundo piso, ao lado do
  rooms:[['Ensaio e gravação','5,00 × 5,00 m',2.75,2.45,1],['Copa','3,40 × 1,90 m',1.95,6.2],['Banh.','',4.4,6.55,2],['Varanda','5,50 × 1,95 m',4.15,7.98]],deck:[...muro,5.5,0,5.55],
  up:{r:[0,5.5,5.55,9.6],walls:[[0,5.5,5.55,5.8],[0,.25,5.8,9.6],[5.25,5.5,5.8,9.6],[.25,5.25,9.35,9.6]],open:[{r:[4.1,5,5.55,5.8],k:'p'},{r:[1.7,3.4,5.55,5.8],k:'v',y:[1,2.2]},{r:[1,4.5,9.35,9.6],k:'v',y:[.9,2.3]}],doors:[[4.1,5.55,.9,-90,0]],f:[['desk',.35,6.6,1.8],['chair',1.4,7.5],['sofa',4.35,5.15,6.9,8.8,'r'],['low',3.3,3.9,7.3,8.3]],rooms:[['Técnica e estar','5,00 × 3,55 m',2.7,6.5,1]]}}}})();
 </script>
-<script src="lib/desenho.js?v=1"></script>
-<script src="lib/principal.js?v=1"></script>
+<script src="lib/desenho.js?v=2"></script>
+<script src="lib/principal.js?v=2"></script>
 <script>OPS={principal:PRI.frente,...OPS}</script>
 <script>
 {
@@ -116,7 +116,7 @@ const site=o=>{let h=`<rect x="${V[0]}" y="${V[1]}" width="${V[2]}" height="${V[
  for(const q of [[[37.6,-2],[52,-2.4],[52.4,25.6],[37.6,25.4]],[[52,-2.4],[66.2,-2.4],[66.2,25.7],[52.4,25.6]],[[37.6,25.4],[66.2,25.7],[66.4,34.4],[37.2,35]],[[39.3,45],[57.9,44.8],[58.1,53],[39,53.2]]])h+=S(q,'#fff',1.6);
  for(let i=0;i<3;i++)h+=Q('',o.park+i*2.5,o.park+2.5+i*2.5,-5.3,-.3,'fill="#e9e6df" stroke="#333" stroke-width=".08"')+Q('',o.park+.35+i*2.5,o.park+2.15+i*2.5,-4.9,-.7,'fill="none" stroke="#777" stroke-width=".1" rx=".5"');
  const y0=-(o.vf+o.T);h+=Q('',o.x,o.x+o.W,y0,-o.vf,'fill="#fff" stroke="#b23c1e" stroke-width=".3"')+L('',o.x,y0+o.C,o.x+o.W,y0+o.C).replace('/>',' stroke="#b23c1e" stroke-width=".18"/>')+Q('',o.x+o.W+.1,o.x+o.W+1.1,y0+(o.zs||o.T-.1)-6.06,y0+(o.zs||o.T-.1),'fill="#fff" stroke="#b23c1e" stroke-width=".2"');
- h+=T(o.x+o.W/2,y0+3.6,'Estúdio|'+`${n2(o.W)} × ${n2(o.T)}`,'b')+T(o.park+3.75,-6.4,'3 vagas','b')+T(15,-29,'Campo','b')+T(33.6,-14,'Rua privada','b',-90)+T(45,-13.5,'Casa do|Jason','b')+T(59.3,-12,'Casa da|vó Benta','b')+T(51.5,-29.5,'Casa do Jorge','b')+T(48.5,-48.8,'Quiosque do Zé','b');
+ h+=T(o.x+o.W/2,y0+3.6,'Estúdio|'+`${n2(o.W)} × ${n2(o.T)}`,'b')+T(o.park+3.75,-6.4,'3 vagas','b')+T(15,-29,'Campo','b')+T(33.6,-14,'Rua privada','b',-90)+T(45,-13.5,'Casa do|Jason','b')+T(59.3,-12,'Casa da|vó Benta','b')+T(51.5,-29.5,'Casa do Jorge','b')+T(48.5,-48.8,'Rancho do Zé','b');
  h+=dim(.6,1.6,17.9,1.6,'',.9)+T(20.4,2.1,'17,5 m')+Q('',.12,9.6,-5,-.1,'fill="#d9c4a0" fill-opacity=".75" stroke="#b23c1e" stroke-width=".12" stroke-dasharray=".5 .4"')+T(4.8,-2.3,'recuo de 5 m')+T(-2,-7.3,'14,5 m','',-90)+`<g transform="translate(65 -51.5) rotate(47.1)"><path d="M0 -2.4L.85 1.2L0 .5L-.85 1.2Z" fill="#fff" stroke="#000" stroke-width=".12"/></g>`+T(67.7,-53,'N','b');return h};
 $('ops').innerHTML=Object.keys(OPS).map(k=>`<button id="op-${k}" data-k="${k}">${OPS[k].n}</button>`).join('');
 let cur;const show=k=>{cur=k;const o=OPS[k];for(const q of $('ops').children)q.setAttribute('aria-pressed',q.dataset.k==k);$('desc').textContent=o.t;$('nums').innerHTML=`<div><dt>Área fechada</dt><dd>${o.m[0]} m²</dd></div><div><dt>${o.mv||'Varanda'}</dt><dd>${o.m[1]} m²</dd></div><div><dt>${o.up?'Terraço':'Laje'}</dt><dd>${o.m[2]} m²</dd></div>`;
@@ -127,4 +127,4 @@ show(OPS[location.hash.slice(1)]?location.hash.slice(1):'principal');
 </script>
 <script src="lib/three.min.js"></script>
 <script src="lib/OrbitControls.js"></script>
-<script src="lib/maquete.js?v=13"></script></body></html>
+<script src="lib/maquete.js?v=14"></script></body></html>
